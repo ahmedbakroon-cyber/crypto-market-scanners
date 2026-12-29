@@ -23,7 +23,7 @@ Checking hundreds of charts by hand is slow. These tools download the price data
 
 ```mermaid
 flowchart LR
-    A[Exchange data] --> B[Remove stablecoins and quiet markets]
+    A[Exchange data] --> B[Remove known stablecoins and quiet markets]
     B --> C[Measure each market]
     C --> D[Rank the matches]
     D --> E[Draw charts]
@@ -36,13 +36,14 @@ The scanner compares each coin with Bitcoin over the last 20 candles, using log 
 
 - **Correlation** shows how closely the two move together.
 - **Beta** shows how strongly the coin reacts to Bitcoin.
+- **Excess return** shows what the coin gained after removing Bitcoin's effect. Only coins with a positive value are kept.
 - **Shock mode** uses stricter limits when Bitcoin moves 3% or more within four hours.
 
 The lower panel shows how the correlation changed over time. The dashed line is the limit.
 
-![HYPE price with its correlation to Bitcoin](images/correlation-hype.png)
+![EGLD price with its correlation to Bitcoin](images/correlation-egld.png)
 
-![ALICE price with its correlation to Bitcoin](images/btc-correlation.png)
+![TRX price with its correlation to Bitcoin](images/correlation-trx.png)
 
 ## 2. Range scanner
 
